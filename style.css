@@ -7,3 +7,7 @@
 #sola-gemini-cache .sgc-detail {white-space:pre-wrap;overflow-wrap:anywhere;padding:4px 8px;}
 #sola-gemini-cache summary {cursor:pointer;overflow-wrap:anywhere;}
 #sola-gemini-cache .sgc-debit {width:100%;box-sizing:border-box;}
+
+#sola-gemini-cache .sgc-estimate {width:100%;box-sizing:border-box;}
+#sola-gemini-cache .sgc-storage {font-size:.8em;opacity:.8;overflow-wrap:anywhere;}
+#sola-gemini-cache .sgc-export,#sola-gemini-cache .sgc-clear-archive {margin:4px 2px;}
