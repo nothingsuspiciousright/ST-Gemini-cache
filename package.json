@@ -1,1 +1,1 @@
-{"name":"sola-gemini-cache","version":"0.1.0","type":"module","private":true,"scripts":{"test":"node --test tests.mjs"}}
+{"name":"sola-gemini-cache","version":"0.2.0","type":"module","private":true,"scripts":{"test":"node --test tests.mjs"}}
