@@ -1,0 +1,5 @@
+#sola-gemini-cache .inline-drawer-content {padding:6px;}
+#sola-gemini-cache .checkbox_label {white-space:normal;align-items:flex-start;}
+#sola-gemini-cache .sgc-result {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em;line-height:1.45;padding:8px 6px;margin:6px 0;border:1px solid var(--SmartThemeBorderColor,rgba(127,127,127,.28));border-radius:8px;color:var(--SmartThemeBodyColor,inherit);}
+#sola-gemini-cache .sgc-history {font-size:.8em;overflow-wrap:anywhere;line-height:1.45;max-height:180px;overflow:auto;}
+#sola-gemini-cache small {opacity:.8;display:block;}
