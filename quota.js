@@ -1,3 +1,4 @@
+import {cleanPrefix} from './prefix.js';
 // Quota snapshots are admission/account counters, NOT per-request billing.
 const num=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const countKeys=['limit','used','reserved','remaining','requested'];
@@ -61,7 +62,7 @@ export function cleanRecord(r){
  if(!r||typeof r!=='object'||typeof r.id!=='string'||!/^[a-zA-Z0-9-]{1,100}$/.test(r.id)||num(r.time)===null)return null;
  const state=typeof r.state==='string'&&/^(?:done|PENDING|UNKNOWN|INCOMPLETE|ERROR|FAILED \/ ABORTED|HTTP \d{3})$/.test(r.state)?r.state:'UNKNOWN';
  const audit=r.audit&&['google','compatible','compatible-separate-cache'].includes(r.audit.schema)?{schema:r.audit.schema,...Object.fromEntries(usageKeys.map(k=>[k,num(r.audit[k])]))}:null;
- return {id:r.id,page:ident(r.page,''),scope:typeof r.scope==='string'&&/^\d+:\d+:\d+$/.test(r.scope)?r.scope:'',time:r.time,end:num(r.end),model:ident(r.model),route:ident(r.route),state,stream:r.stream===true,messageCount:num(r.messageCount),payloadChars:num(r.payloadChars),maxOutput:num(r.maxOutput),promptEstimate:num(r.promptEstimate),audit,quota:cleanQuota(r.quota)};
+ return {id:r.id,page:ident(r.page,''),scope:typeof r.scope==='string'&&/^\d+:\d+:\d+$/.test(r.scope)?r.scope:'',time:r.time,end:num(r.end),model:ident(r.model),route:ident(r.route),state,stream:r.stream===true,messageCount:num(r.messageCount),payloadChars:num(r.payloadChars),maxOutput:num(r.maxOutput),promptEstimate:num(r.promptEstimate),audit,quota:cleanQuota(r.quota),prefixDiagnostic:cleanPrefix(r.prefixDiagnostic)};
 }
 export function mergeRecords(a,b,limit=200){
  const m=new Map();for(const r of [...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){

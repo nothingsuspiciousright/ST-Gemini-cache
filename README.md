@@ -1,4 +1,4 @@
-# Sola Gemini Cache 0.3.0
+# Sola Gemini Cache 0.4.0
 
 Независимый индикатор prompt caching в SillyTavern. Автор: nothingsuspiciousright.
 
@@ -47,3 +47,6 @@ https://github.com/nothingsuspiciousright/ST-Gemini-cache
 `node --test tests.mjs` — синтетические тесты ядра. Живой SillyTavern и платный API Google/OpenRouter не запускались. Проверено по исходникам staging, но точная версия пользователя и поведение её прокси не подтверждены.
 
 Ссылки: https://ai.google.dev/gemini-api/docs/generate-content/caching ; https://openrouter.ai/docs/guides/best-practices/prompt-caching ; https://docs.sillytavern.app/administration/config-yaml/ ; https://github.com/SillyTavern/SillyTavern/blob/staging/src/endpoints/backends/chat-completions.js
+
+### Prefix Guardian (0.4.0)
+Сравнивает предыдущую попытку того же чата, модели и маршрута до серверной конвертации. Показывает первое различающееся сообщение, вероятную вставку/удаление, роль, тип по распознанному маркеру и нижнюю оценку совпадающего текстового префикса (шаг 16 UTF-16 единиц; до 1 млн единиц на снимок). Для сложного контента частичное совпадение не оценивается. Не идентифицирует точный источник немаркированного системного блока. Четыре снимка с отпечатками хранятся только в памяти вкладки; в архиве — только числовые показатели и фиксированные категории. Ни одного дополнительного запроса, без перестановки промпта. Реальный cache hit подтверждается только usage провайдера.
